@@ -4,6 +4,8 @@ description: "A self-hosted party quiz: the board plays on the TV, each team buz
 date: "Oct 26 2026"
 repoURL: "https://github.com/samyak24jain/quiz-room"
 tags: ["Node.js", "WebSockets", "Local-first"]
+image: "/projects/quiz-room.jpg"
+fun: true
 ---
 
 A private, customizable quiz app for hosting friends at home.

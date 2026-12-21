@@ -4,6 +4,7 @@ description: "A retrieval-augmented QA system using FLAN-T5 and FAISS vector sea
 date: "Mar 14 2024"
 repoURL: "https://github.com/samyak24jain/RAG-LangChain-QA"
 tags: ["LangChain", "FAISS", "FLAN-T5"]
+image: "/projects/rag-langchain-qa.png"
 ---
 
 A retrieval-augmented generation (RAG) pipeline for question answering over a

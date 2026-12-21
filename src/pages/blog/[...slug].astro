@@ -4,7 +4,6 @@ import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import FormattedDate from "@components/FormattedDate.astro";
 import BackToPrev from "@components/BackToPrev.astro";
-import Subscribe from "@components/Subscribe.astro";
 import { readingTime } from "@lib/utils";
 
 export async function getStaticPaths() {
@@ -42,9 +41,6 @@ const { Content } = await post.render();
         <article class="animate prose-p:text-[18px] prose-p:leading-[1.75]">
           <Content />
         </article>
-      </div>
-      <div class="animate">
-        <Subscribe heading="Enjoyed this? Get the next post by email." />
       </div>
     </div>
   </Container>

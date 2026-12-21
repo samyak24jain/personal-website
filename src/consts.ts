@@ -38,10 +38,10 @@ export const PUBLICATIONS: Metadata = {
 
 export const NAV: NavItems = [
   { LABEL: "about", HREF: "/" },
+  { LABEL: "work", HREF: "/work" },
   { LABEL: "blog", HREF: "/blog" },
   { LABEL: "projects", HREF: "/projects" },
   { LABEL: "publications", HREF: "/publications" },
-  { LABEL: "work", HREF: "/work" },
 ];
 
 export const SOCIALS: Socials = [

@@ -2,9 +2,10 @@
 title: "JeeVan"
 description: "Hackathon prototype that turns life milestones into trackable tree, habitat and wildlife contributions across India. Built with Neha Boloor."
 date: "Aug 28 2026"
-demoURL: "https://jee-van-rho.vercel.app"
-repoURL: "https://github.com/samyak24jain/JeeVan"
+demoURL: "https://jeev-van.vercel.app/"
 tags: ["React", "TypeScript"]
+image: "/projects/jeevan.mp4"
+fun: true
 ---
 
 JeeVan (*Jeev*, life, and *Van*, forest) is a hackathon prototype I built with

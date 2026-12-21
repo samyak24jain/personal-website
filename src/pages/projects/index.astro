@@ -6,9 +6,11 @@ import PageIntro from "@components/PageIntro.astro";
 import ProjectCard from "@components/ProjectCard.astro";
 import { PROJECTS, SOCIALS } from "@consts";
 
-const projects = (await getCollection("projects"))
+const allProjects = (await getCollection("projects"))
   .filter(project => !project.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const projects = allProjects.filter(project => !project.data.fun);
+const funProjects = allProjects.filter(project => project.data.fun);
 
 const github = SOCIALS.find((s) => s.ICON === "github")?.HREF;
 ---
@@ -28,6 +30,20 @@ const github = SOCIALS.find((s) => s.ICON === "github")?.HREF;
           </li>
         ))}
       </ul>
+      {funProjects.length > 0 && (
+        <section aria-labelledby="fun" class="animate space-y-4">
+          <h2 id="fun" class="font-semibold text-black dark:text-white">
+            Just for fun
+          </h2>
+          <ul class="grid gap-4 sm:grid-cols-2">
+            {funProjects.map((project, i) => (
+              <li>
+                <ProjectCard entry={project} index={i} showLinks />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   </Container>
 </PageLayout>

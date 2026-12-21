@@ -30,22 +30,22 @@ const isVideo = image ? /\.(mp4|webm)$/i.test(image) : false;
     loop
     playsinline
     aria-label={`${title} demo`}
-    class={cn("w-full aspect-video object-cover", className)}
+    class={cn("w-full aspect-[5/2] object-cover", className)}
   />
 )}
 {image && !isVideo && (
   <img
     src={image}
-    alt={`${title} screenshot`}
+    alt={`${title} preview`}
     loading="lazy"
-    class={cn("w-full aspect-video object-cover", className)}
+    class={cn("w-full aspect-[5/2] object-cover", className)}
   />
 )}
 {!image && (
   <div
     aria-hidden="true"
     class={cn(
-      "w-full aspect-video flex items-center justify-center dark:bg-white/5",
+      "w-full aspect-[5/2] flex items-center justify-center dark:bg-white/5",
       tint,
       className,
     )}
