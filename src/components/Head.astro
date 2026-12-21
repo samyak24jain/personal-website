@@ -61,8 +61,35 @@ const { title, description, image = "/nano.png" } = Astro.props;
 
 <ClientRouter  />
 
+<!-- Analytics: GoatCounter (cookie-free). Set SITE.GOATCOUNTER_CODE to enable. -->
+{SITE.GOATCOUNTER_CODE && (
+  <>
+    <script
+      is:inline
+      data-goatcounter={`https://${SITE.GOATCOUNTER_CODE}.goatcounter.com/count`}
+      data-goatcounter-settings='{"no_onload": true}'
+      async
+      src="https://gc.zgo.at/count.js"
+    ></script>
+    <script is:inline>
+      // Count every page, including client-side navigations from the view-transition router.
+      if (!window.__gcBound) {
+        window.__gcBound = true;
+        const countView = (tries = 0) => {
+          if (window.goatcounter && window.goatcounter.count) {
+            window.goatcounter.count({ path: location.pathname });
+          } else if (tries < 20) {
+            setTimeout(() => countView(tries + 1), 250);
+          }
+        };
+        document.addEventListener("astro:page-load", () => countView());
+      }
+    </script>
+  </>
+)}
+
 <!-- RSS Link -->
-<link rel="alternate" type="application/rss+xml" title={SITE.NAME} href={new URL("rss.xml", Astro.site)} />
+<link rel="alternate" type="application/rss+xml" title={`${SITE.NAME} · Blog`} href={new URL("rss.xml", Astro.site)} />
 
 <script>
   import type { TransitionBeforeSwapEvent } from "astro:transitions/client";

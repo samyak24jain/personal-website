@@ -3,6 +3,7 @@ title: "RAG Question Answering with LangChain"
 description: "A retrieval-augmented QA system using FLAN-T5 and FAISS vector search, orchestrated with LangChain."
 date: "Mar 14 2024"
 repoURL: "https://github.com/samyak24jain/RAG-LangChain-QA"
+tags: ["LangChain", "FAISS", "FLAN-T5"]
 ---
 
 A retrieval-augmented generation (RAG) pipeline for question answering over a

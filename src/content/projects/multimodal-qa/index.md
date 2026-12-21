@@ -2,6 +2,7 @@
 title: "Closed-Domain Multimodal QA"
 description: "Fine-tuned vision-language models with LoRA to answer questions over technical graphs and tables, +12.4% on multi-hop QA."
 date: "Jun 01 2024"
+tags: ["VLMs", "LoRA", "Evals"]
 ---
 
 A multimodal question-answering system built in collaboration with Bosch Research,

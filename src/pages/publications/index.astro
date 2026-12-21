@@ -1,7 +1,7 @@
 ---
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
-import Link from "@components/Link.astro";
+import PageIntro from "@components/PageIntro.astro";
 import { PUBLICATIONS } from "@consts";
 import { PUBLICATIONS_LIST, SCHOLAR_URL } from "@data/publications";
 
@@ -17,42 +17,36 @@ const groups = [
 <PageLayout title={PUBLICATIONS.TITLE} description={PUBLICATIONS.DESCRIPTION}>
   <Container>
     <div class="space-y-10">
-      <div class="animate flex flex-wrap items-center justify-between gap-2">
-        <div class="font-semibold text-black dark:text-white">
-          Publications
-        </div>
-        <Link href={SCHOLAR_URL} external>
-          Google Scholar
-        </Link>
-      </div>
+      <PageIntro title="Publications">
+        Papers and patents from my research on reasoning, multimodal models and
+        evaluation. The full, up-to-date list is on
+        <a href={SCHOLAR_URL} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 decoration-black/20 dark:decoration-white/30 hover:text-black dark:hover:text-white">Google Scholar</a>.
+      </PageIntro>
 
-      <div class="space-y-10">
-        {groups.map((group) => (
-          <section class="animate space-y-4">
-            <div class="font-semibold text-black dark:text-white">
-              {group.heading}
-            </div>
-            <ul class="flex flex-col space-y-4">
-              {group.items.map((pub) => (
-                <li>
-                  <div class="font-semibold text-black dark:text-white">
-                    {pub.link ? (
-                      <Link href={pub.link} external>
-                        {pub.title}
-                      </Link>
-                    ) : (
-                      pub.title
-                    )}
-                  </div>
-                  <div class="text-sm opacity-75">
-                    {pub.venue} · {pub.year}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
+      {groups.map((group) => (
+        <section aria-label={group.heading} class="animate space-y-2.5">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-white/60">
+            {group.heading}
+          </h2>
+          <ul class="border-t border-black/10 dark:border-white/15">
+            {group.items.map((pub) => (
+              <li class="flex gap-5 py-4 border-b border-black/10 dark:border-white/15">
+                <span class="w-11 shrink-0 pt-0.5 text-sm text-stone-500 dark:text-white/60">{pub.year}</span>
+                <div class="min-w-0 space-y-1">
+                  {pub.link ? (
+                    <a href={pub.link} target="_blank" rel="noopener noreferrer" class="font-medium text-black dark:text-white hover:underline underline-offset-2">
+                      {pub.title}
+                    </a>
+                  ) : (
+                    <span class="font-medium text-black dark:text-white">{pub.title}</span>
+                  )}
+                  <div class="text-sm text-stone-500 dark:text-white/60">{pub.venue}</div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   </Container>
 </PageLayout>
