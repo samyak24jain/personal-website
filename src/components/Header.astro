@@ -1,39 +1,34 @@
 ---
 import Container from "@components/Container.astro";
-import Link from "@components/Link.astro";
-import { SITE } from "@consts";
+import { SITE, NAV } from "@consts";
+import { cn } from "@lib/utils";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) =>
+  href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
 ---
 
 <header>
   <Container>
-    <div class="flex flex-wrap gap-y-2 justify-between">
-      <Link href="/" underline={false}>
-        <div class="font-semibold">
-          {SITE.NAME}
-        </div>
-      </Link>
-      <nav class="flex gap-1">
-        <Link href="/blog">
-          blog
-        </Link>
-        <span>
-          {`/`}
-        </span>
-        <Link href="/work">
-          work
-        </Link>
-        <span>
-          {`/`}
-        </span>
-        <Link href="/publications">
-          publications
-        </Link>
-        <span>
-          {`/`}
-        </span>
-        <Link href="/projects">
-          projects
-        </Link>
+    <div class="flex flex-wrap gap-x-6 gap-y-2 justify-between items-center">
+      <a href="/" class="font-semibold text-black dark:text-white">
+        {SITE.NAME}
+      </a>
+      <nav aria-label="Main" class="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        {NAV.map((item) => (
+          <a
+            href={item.HREF}
+            aria-current={isActive(item.HREF) ? "page" : undefined}
+            class={cn(
+              "transition-colors duration-300 ease-in-out hover:text-black dark:hover:text-white",
+              isActive(item.HREF)
+                ? "font-semibold text-black dark:text-white underline underline-offset-[6px] decoration-[1.5px]"
+                : "text-stone-600 dark:text-white/75",
+            )}
+          >
+            {item.LABEL}
+          </a>
+        ))}
       </nav>
     </div>
   </Container>

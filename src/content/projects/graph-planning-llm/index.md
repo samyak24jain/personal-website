@@ -2,6 +2,7 @@
 title: "Graph-based Planning System for LLMs"
 description: "A graph neural network that retrieves structured plans to improve LLM reasoning on multi-hop question answering."
 date: "Sep 01 2024"
+tags: ["PyTorch", "GNNs", "LLMs"]
 ---
 
 A research project (in collaboration with Meta AI) on improving the planning and

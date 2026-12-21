@@ -2,66 +2,58 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
-import FormattedDate from "@components/FormattedDate.astro";
-import { readingTime } from "@lib/utils";
 import BackToPrev from "@components/BackToPrev.astro";
-import Link from "@components/Link.astro";
+import ProjectMedia from "@components/ProjectMedia.astro";
 
 export async function getStaticPaths() {
   const projects = (await getCollection("projects"))
     .filter(post => !post.data.draft)
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-  return projects.map((project) => ({
+  return projects.map((project, index) => ({
     params: { slug: project.slug },
-    props: project,
+    props: { project, index },
   }));
 }
-type Props = CollectionEntry<"projects">;
+type Props = { project: CollectionEntry<"projects">; index: number };
 
-const project = Astro.props;
+const { project, index } = Astro.props;
 const { Content } = await project.render();
+const { title, description, date, tags, image, demoURL, repoURL } = project.data;
+const link = "underline underline-offset-2 decoration-black/20 dark:decoration-white/30 hover:text-black dark:hover:text-white";
 ---
 
-<PageLayout title={project.data.title} description={project.data.description}>
+<PageLayout title={title} description={description}>
   <Container>
-    <div class="animate">
-      <BackToPrev href="/projects">
-        Back to projects
-      </BackToPrev>
-    </div>
-    <div class="space-y-1 my-10">
-      <div class="animate flex items-center gap-1.5">
-        <div class="font-base text-sm">
-          <FormattedDate date={project.data.date} />
-        </div>
-        &bull;
-        <div class="font-base text-sm">
-          {readingTime(project.body)}
-        </div>
+    <div class="max-w-[660px] space-y-6">
+      <div class="animate">
+        <BackToPrev href="/projects">All projects</BackToPrev>
       </div>
-      <div class="animate text-2xl font-semibold text-black dark:text-white">
-        {project.data.title}
+      <div class="animate space-y-2.5">
+        <h1 class="text-3xl font-semibold leading-tight tracking-tight text-black dark:text-white">
+          {title}
+        </h1>
+        <div class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-stone-500 dark:text-white/60">
+          <span>{date.getFullYear()}</span>
+          {tags && tags.length > 0 && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>{tags.join(" · ")}</span>
+            </>
+          )}
+        </div>
+        {(demoURL || repoURL) && (
+          <div class="flex gap-4 text-sm">
+            {demoURL && <a href={demoURL} target="_blank" rel="noopener noreferrer" class={link}>Live demo</a>}
+            {repoURL && <a href={repoURL} target="_blank" rel="noopener noreferrer" class={link}>Code</a>}
+          </div>
+        )}
       </div>
-      {(project.data.demoURL || project.data.repoURL) && (
-        <nav class="animate flex gap-1">
-          {project.data.demoURL && (
-            <Link href={project.data.demoURL} external>
-              demo
-            </Link>
-          )}
-          {project.data.demoURL && project.data.repoURL && (
-            <span>/</span>
-          )}
-          {project.data.repoURL && (
-            <Link href={project.data.repoURL} external>
-              repo
-            </Link>
-          )}
-        </nav>
-      )}
+      <div class="animate overflow-hidden rounded-xl border border-black/10 dark:border-white/15">
+        <ProjectMedia title={title} image={image} index={index} />
+      </div>
+      <article class="animate">
+        <Content />
+      </article>
     </div>
-    <article class="animate">
-      <Content />
-    </article>
   </Container>
 </PageLayout>

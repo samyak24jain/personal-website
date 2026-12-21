@@ -1,11 +1,14 @@
-import type { Site, Metadata, Socials } from "@types";
+import type { Site, Metadata, Socials, NavItems } from "@types";
 
 export const SITE: Site = {
   NAME: "Samyak Jain",
   EMAIL: "samyak24jain@gmail.com",
-  NUM_POSTS_ON_HOMEPAGE: 3,
-  NUM_WORKS_ON_HOMEPAGE: 2,
-  NUM_PROJECTS_ON_HOMEPAGE: 3,
+  NUM_POSTS_ON_HOMEPAGE: 4,
+  NUM_PROJECTS_ON_HOMEPAGE: 4,
+  // GoatCounter site code (the "xyz" in xyz.goatcounter.com). Leave empty to disable analytics.
+  GOATCOUNTER_CODE: "",
+  // Buttondown username for the email subscribe form. Leave empty to show RSS only.
+  BUTTONDOWN_USERNAME: "",
 };
 
 export const HOME: Metadata = {
@@ -15,17 +18,17 @@ export const HOME: Metadata = {
 
 export const BLOG: Metadata = {
   TITLE: "Blog",
-  DESCRIPTION: "Notes on AI, machine learning, and building things.",
+  DESCRIPTION: "Notes on AI agents, evaluating models, and the things I build on weekends.",
 };
 
 export const WORK: Metadata = {
   TITLE: "Work",
-  DESCRIPTION: "Where I have worked and what I have built.",
+  DESCRIPTION: "Where I have worked and what I shipped.",
 };
 
 export const PROJECTS: Metadata = {
   TITLE: "Projects",
-  DESCRIPTION: "A collection of my projects, with links to repositories where available.",
+  DESCRIPTION: "Things I've built, from research prototypes to weekend apps.",
 };
 
 export const PUBLICATIONS: Metadata = {
@@ -33,17 +36,38 @@ export const PUBLICATIONS: Metadata = {
   DESCRIPTION: "Peer-reviewed papers and patents.",
 };
 
+export const NAV: NavItems = [
+  { LABEL: "about", HREF: "/" },
+  { LABEL: "blog", HREF: "/blog" },
+  { LABEL: "projects", HREF: "/projects" },
+  { LABEL: "publications", HREF: "/publications" },
+  { LABEL: "work", HREF: "/work" },
+];
+
 export const SOCIALS: Socials = [
   {
-    NAME: "github",
+    NAME: "GitHub",
     HREF: "https://github.com/samyak24jain",
+    ICON: "github",
   },
   {
-    NAME: "linkedin",
+    NAME: "LinkedIn",
     HREF: "https://www.linkedin.com/in/samyak24jain",
+    ICON: "linkedin",
   },
   {
-    NAME: "google scholar",
+    NAME: "Google Scholar",
     HREF: "https://scholar.google.com/citations?hl=en&user=x7fpLDUAAAAJ",
+    ICON: "scholar",
+  },
+  {
+    NAME: "Email",
+    HREF: `mailto:${SITE.EMAIL}`,
+    ICON: "email",
+  },
+  {
+    NAME: "RSS feed",
+    HREF: "/rss.xml",
+    ICON: "rss",
   },
 ];

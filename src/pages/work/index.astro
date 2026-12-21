@@ -2,50 +2,100 @@
 import { getCollection } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
-import { dateRange } from "@lib/utils";
-import { WORK } from "@consts";
+import PageIntro from "@components/PageIntro.astro";
+import { yearRange } from "@lib/utils";
+import { WORK, SOCIALS } from "@consts";
 
 const collection = (await getCollection("work"))
   .sort((a, b) => new Date(b.data.dateStart).valueOf() - new Date(a.data.dateStart).valueOf());
 
-const work = await Promise.all(
-  collection.map(async (item) => {
-    const { Content } = await item.render();
-    return { ...item, Content };
-  })
+const roles = await Promise.all(
+  collection
+    .filter((item) => item.data.featured)
+    .map(async (item) => {
+      const { Content } = await item.render();
+      return { ...item, Content };
+    })
 );
+
+const other = await Promise.all(
+  collection
+    .filter((item) => !item.data.featured)
+    .map(async (item) => {
+      const { Content } = await item.render();
+      return { ...item, Content };
+    })
+);
+
+const EDUCATION = [
+  { school: "UC Santa Cruz", degree: "M.S. in Natural Language Processing" },
+  { school: "National Institute of Technology Karnataka", degree: "B.Tech. in Information Technology" },
+];
+
+const linkedin = SOCIALS.find((s) => s.ICON === "linkedin")?.HREF;
 ---
 
 <PageLayout title={WORK.TITLE} description={WORK.DESCRIPTION}>
   <Container>
-    <div class="space-y-10">
-      <div class="animate font-semibold text-black dark:text-white">
-        Work
-      </div>
-      <ul class="flex flex-col space-y-4">
-        { 
-          work.map(entry => (
-            <li class="animate">
-              <div class="text-sm opacity-75">
-                {dateRange(entry.data.dateStart, entry.data.dateEnd)}
-              </div>
-              <div class="font-semibold text-black dark:text-white">
+    <div class="space-y-11">
+      <PageIntro title="Work">
+        Where I've worked and what I shipped. More detail on
+        <a href={linkedin} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 decoration-black/20 dark:decoration-white/30 hover:text-black dark:hover:text-white">LinkedIn</a>.
+      </PageIntro>
+
+      <section aria-label="Experience" class="animate space-y-9">
+        {roles.map((entry) => (
+          <div class="flex flex-col sm:flex-row gap-x-6 gap-y-1">
+            <span class="sm:w-28 shrink-0 pt-0.5 text-sm text-stone-500 dark:text-white/60">
+              {yearRange(entry.data.dateStart, entry.data.dateEnd)}
+            </span>
+            <div class="min-w-0 space-y-1.5">
+              <h2 class="font-semibold text-black dark:text-white">
                 {entry.data.company}
-              </div>
-              <div class="text-sm opacity-75">
-                {entry.data.role}
-              </div>
-              <article>
+                <span class="font-normal text-stone-600 dark:text-white/75"> · {entry.data.role}</span>
+              </h2>
+              <article class="prose-sm prose-p:font-sans prose-li:my-1">
                 <entry.Content />
               </article>
-            </li>
-          ))
-        }
-      </ul>
-<!-- 
-      <ul class="animate flex flex-col gap-4">
+            </div>
+          </div>
+        ))}
+      </section>
 
-      </ul> -->
+      {other.length > 0 && (
+        <section aria-labelledby="internships" class="animate space-y-2.5">
+          <h2 id="internships" class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-white/60">
+            Internships
+          </h2>
+          <ul class="border-t border-black/10 dark:border-white/15 text-sm">
+            {other.map((entry) => (
+              <li class="flex flex-col sm:flex-row gap-x-6 gap-y-0.5 py-3 border-b border-black/10 dark:border-white/15">
+                <span class="sm:w-28 shrink-0 text-stone-500 dark:text-white/60">
+                  {yearRange(entry.data.dateStart, entry.data.dateEnd)}
+                </span>
+                <span>
+                  <strong class="font-semibold text-black dark:text-white">{entry.data.company}</strong>,
+                  {entry.data.role}.
+                  {entry.data.summary}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section aria-labelledby="education" class="animate space-y-2.5">
+        <h2 id="education" class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-white/60">
+          Education
+        </h2>
+        <ul class="border-t border-black/10 dark:border-white/15 text-sm">
+          {EDUCATION.map((e) => (
+            <li class="py-3 border-b border-black/10 dark:border-white/15">
+              <strong class="font-semibold text-black dark:text-white">{e.school}</strong>, {e.degree}
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   </Container>
 </PageLayout>

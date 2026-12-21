@@ -1,0 +1,41 @@
+---
+import Icon from "@components/Icon.astro";
+import { SOCIALS } from "@consts";
+import { cn } from "@lib/utils";
+
+type Props = {
+  rss?: boolean;
+  size?: "md" | "sm";
+  class?: string;
+};
+
+const { rss = false, size = "md", class: className } = Astro.props;
+const items = rss ? SOCIALS : SOCIALS.filter((s) => s.ICON !== "rss");
+---
+
+<ul class={cn("flex flex-wrap items-center", size === "md" ? "gap-1" : "gap-0.5", className)}>
+  {items.map((social) => {
+    const external = social.HREF.startsWith("http");
+    return (
+      <li>
+        <a
+          href={social.HREF}
+          aria-label={social.NAME}
+          title={social.NAME}
+          target={external ? "_blank" : undefined}
+          rel={external ? "noopener noreferrer" : undefined}
+          class={cn(
+            "flex items-center justify-center rounded-full transition-colors duration-300 ease-in-out",
+            "text-stone-700 hover:text-black hover:bg-black/5 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/10",
+            size === "md" ? "size-11" : "size-10",
+          )}
+        >
+          <Icon
+            name={social.ICON}
+            class={size === "md" ? "size-5" : "size-[17px]"}
+          />
+        </a>
+      </li>
+    );
+  })}
+</ul>

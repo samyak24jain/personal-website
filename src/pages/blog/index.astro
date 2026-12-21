@@ -1,56 +1,49 @@
 ---
-import { type CollectionEntry, getCollection } from "astro:content";
+import { getCollection } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
-import ArrowCard from "@components/ArrowCard.astro";
+import PageIntro from "@components/PageIntro.astro";
+import Subscribe from "@components/Subscribe.astro";
+import { formatMonthYear } from "@lib/utils";
 import { BLOG } from "@consts";
 
-const data = (await getCollection("blog"))
+const posts = (await getCollection("blog"))
   .filter(post => !post.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-  
-type Acc = {
-  [year: string]: CollectionEntry<"blog">[];
-}
-
-const posts = data.reduce((acc: Acc, post) => {
-    const year = post.data.date.getFullYear().toString();
-    if (!acc[year]) {
-      acc[year] = [];
-    }
-    acc[year].push(post);
-    return acc;
-  }, {});
-
-const years = Object.keys(posts).sort((a, b) => parseInt(b) - parseInt(a)); 
 ---
 
 <PageLayout title={BLOG.TITLE} description={BLOG.DESCRIPTION}>
   <Container>
     <div class="space-y-10">
-      <div class="animate font-semibold text-black dark:text-white">
-        Blog
+      <PageIntro title="Blog">{BLOG.DESCRIPTION}</PageIntro>
+
+      <div class="animate">
+        <Subscribe />
       </div>
-      <div class="space-y-4">
-        {years.map(year => (
-          <section class="animate space-y-4">
-            <div class="font-semibold text-black dark:text-white">
-              {year}
-            </div>
-            <div>
-              <ul class="flex flex-col gap-4">
-                {
-                  posts[year].map((post) => (
-                    <li>
-                      <ArrowCard entry={post}/>
-                    </li>
-                  ))
-                }
-              </ul>
-            </div>
-          </section>
-        ))}
-      </div>
+
+      <section aria-label="Posts" class="animate">
+        {posts.length > 0 ? (
+          <ul class="border-t border-black/10 dark:border-white/15">
+            {posts.map(post => (
+              <li class="border-b border-black/10 dark:border-white/15">
+                <a href={`/blog/${post.slug}`} class="group flex flex-col sm:flex-row gap-x-6 gap-y-1 py-4">
+                  <span class="sm:w-20 shrink-0 pt-0.5 text-sm text-stone-500 dark:text-white/60">
+                    {formatMonthYear(post.data.date)}
+                  </span>
+                  <span class="flex flex-col gap-0.5">
+                    <span class="font-medium text-black dark:text-white group-hover:underline underline-offset-2">
+                      {post.data.title}
+                    </span>
+                    <span class="text-sm">{post.data.description}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="text-sm">No posts yet. The first ones are on the way.</p>
+        )}
+      </section>
     </div>
   </Container>
 </PageLayout>
