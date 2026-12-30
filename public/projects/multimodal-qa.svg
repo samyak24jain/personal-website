@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="640" height="360" fill="#e9e4dd"/>
+  <rect x="32" y="48" width="280" height="264" rx="14" fill="#fff"/>
+  <g stroke="#e7e5e4" stroke-width="2"><path d="M72 88H288M72 130H288M72 172H288M72 214H288"/></g>
+  <path d="M72 72V256H292" fill="none" stroke="#78716c" stroke-width="3"/>
+  <path d="M208 256V88" stroke="#a8a29e" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <path d="M72 240C120 226 164 172 208 88 220 78 260 74 288 72" fill="none" stroke="#c2621b" stroke-width="6" stroke-linecap="round"/>
+  <path d="M72 246C120 244 164 232 208 214 240 200 264 188 288 180" fill="none" stroke="#2f5bb7" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="208" cy="88" r="10" fill="#fff" stroke="#c2621b" stroke-width="5"/>
+  <circle cx="208" cy="214" r="10" fill="#fff" stroke="#2f5bb7" stroke-width="5"/>
+  <g font-size="17" fill="#78716c" text-anchor="middle"><text x="208" y="284">60</text><text x="54" y="94">8</text><text x="54" y="220">2</text></g>
+  <g font-size="21" font-weight="500">
+    <rect x="336" y="48" width="272" height="56" rx="14" fill="#fff"/><text x="354" y="83" fill="#292524">Orange line at 60?</text><text x="590" y="83" text-anchor="end" fill="#c2621b" font-weight="700">8</text>
+    <rect x="336" y="120" width="272" height="56" rx="14" fill="#fff"/><text x="354" y="155" fill="#292524">Blue line at 60?</text><text x="590" y="155" text-anchor="end" fill="#2f5bb7" font-weight="700">2</text>
+    <path d="M472 190V216M462 207L472 218 482 207" fill="none" stroke="#78716c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="336" y="232" width="272" height="80" rx="14" fill="#292524"/><text x="354" y="280" fill="#fff" font-size="23">How far apart?</text><text x="590" y="283" text-anchor="end" fill="#fff" font-weight="700" font-size="32">6</text>
+  </g>
+</svg>

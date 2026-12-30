@@ -9,15 +9,15 @@ import ProjectMedia from "@components/ProjectMedia.astro";
 export async function getStaticPaths() {
   const projects = (await getCollection("projects"))
     .filter(post => !post.data.draft)
-    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-  return projects.map((project, index) => ({
+    .sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project) => ({
     params: { slug: project.slug },
-    props: { project, index },
+    props: { project },
   }));
 }
-type Props = { project: CollectionEntry<"projects">; index: number };
+type Props = { project: CollectionEntry<"projects"> };
 
-const { project, index } = Astro.props;
+const { project } = Astro.props;
 const { Content } = await project.render();
 const { title, description, image } = project.data;
 ---
@@ -35,7 +35,7 @@ const { title, description, image } = project.data;
         <ProjectLinks project={project.data} />
       </div>
       <div class="animate overflow-hidden rounded-xl border border-black/10 dark:border-white/15">
-        <ProjectMedia title={title} image={image} index={index} class={project.data.fun ? "aspect-video object-top" : ""} />
+        <ProjectMedia title={title} image={image} />
       </div>
       <article class="animate">
         <Content />

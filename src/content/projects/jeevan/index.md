@@ -1,11 +1,11 @@
 ---
 title: "JeeVan"
-description: "Neha Boloor and I built this for the Build What Moves India hackathon and made the top 250 out of 13,000+ applicants. It turns birthdays, weddings and other big moments into a way to give back to nature."
+description: "Neha Boloor and I built this for the Build What Moves India hackathon and made the top 250 of 13,000+ applicants. It turns birthdays and weddings into a way to give back to nature."
 date: "Aug 28 2026"
+order: 7
 demoURL: "https://jeev-van.vercel.app/"
 videoURL: "https://www.youtube.com/watch?v=irbtTUwgY6Y"
-image: "/projects/jeevan.mp4"
-fun: true
+image: "/projects/jeevan.webp"
 ---
 
 Neha Boloor and I built JeeVan (*Jeev*, life, and *Van*, forest) for

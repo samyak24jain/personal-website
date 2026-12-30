@@ -1,10 +1,10 @@
 ---
 title: "The Quiz Room"
-description: "Neha Boloor and I made this for quiz nights at home. The board goes up on the TV, every team buzzes in from a phone, and the host runs the show from a laptop."
+description: "Neha Boloor and I made this for quiz nights at home. The board goes up on the TV and every team buzzes in from a phone."
 date: "Oct 26 2026"
+order: 6
 repoURL: "https://github.com/neha-boloor/the-quiz-room"
 image: "/projects/quiz-room.jpg"
-fun: true
 ---
 
 Neha Boloor and I made The Quiz Room to turn a house party into a proper quiz

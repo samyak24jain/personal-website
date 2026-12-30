@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs><radialGradient id="h"><stop offset="0" stop-color="#ef4444" stop-opacity=".95"/><stop offset=".4" stop-color="#f59e0b" stop-opacity=".7"/><stop offset=".75" stop-color="#facc15" stop-opacity=".25"/><stop offset="1" stop-color="#facc15" stop-opacity="0"/></radialGradient></defs>
+  <rect width="640" height="360" fill="#3a4350"/>
+  <path d="M40 0H600L566 150H74Z" fill="#bcd3e3"/>
+  <path d="M74 150H566L560 122C480 108 420 118 356 104 280 90 210 122 80 112Z" fill="#8fae93"/>
+  <path d="M250 150 306 104H334L390 150Z" fill="#6b7280"/><path d="M319 146V134M319.500 126V118" stroke="#fff" stroke-width="4"/>
+  <path d="M0 176C160 138 480 138 640 176V360H0Z" fill="#262d37"/>
+  <g fill="none" stroke="#11151b" stroke-width="26"><circle cx="212" cy="282" r="112"/></g>
+  <path d="M106 282H318M212 282V392" stroke="#11151b" stroke-width="24"/><circle cx="212" cy="282" r="36" fill="#11151b"/>
+  <circle cx="470" cy="228" r="128" fill="url(#h)"/>
+  <g transform="rotate(12 470 228)"><rect x="428" y="156" width="84" height="146" rx="14" fill="#11151b"/><rect x="436" y="166" width="68" height="126" rx="7" fill="#f5f5f4"/><rect x="443" y="180" width="42" height="17" rx="8" fill="#a8a29e"/><rect x="456" y="205" width="42" height="17" rx="8" fill="#3b82f6"/><rect x="443" y="230" width="34" height="17" rx="8" fill="#a8a29e"/></g>
+  <path d="M366 150V122H394M546 122H574V150M574 306V334H546M394 334H366V306" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="366" y="66" width="122" height="42" rx="10" fill="#fff"/><text x="427" y="95" text-anchor="middle" font-size="25" font-weight="700" fill="#b91c1c">Texting</text>
+</svg>

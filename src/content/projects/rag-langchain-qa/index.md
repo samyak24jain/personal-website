@@ -1,9 +1,10 @@
 ---
-title: "RAG Question Answering with LangChain"
-description: "Ask a question about your own documents and get an answer based on what they say. It finds the most relevant passages first, then an open model writes the answer from them."
+title: "Ask Your Documents"
+description: "Ask a question about your own documents. It finds the right passages first, then an open model answers from them."
 date: "Mar 14 2024"
+order: 4
 repoURL: "https://github.com/samyak24jain/RAG-LangChain-QA"
-image: "/projects/rag-langchain-qa.png"
+image: "/projects/rag-langchain-qa.svg"
 ---
 
 This answers questions about your own documents, using what the documents say
