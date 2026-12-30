@@ -2,6 +2,7 @@ import type { Site, Metadata, Socials, NavItems } from "@types";
 
 export const SITE: Site = {
   NAME: "Samyak Jain",
+  LOCATION: "San Francisco Bay Area",
   EMAIL: "samyak24jain@gmail.com",
   NUM_POSTS_ON_HOMEPAGE: 4,
   NUM_PROJECTS_ON_HOMEPAGE: 4,
@@ -36,12 +37,18 @@ export const PUBLICATIONS: Metadata = {
   DESCRIPTION: "Peer-reviewed papers and patents.",
 };
 
+export const PHOTOS_PAGE: Metadata = {
+  TITLE: "Photos",
+  DESCRIPTION: "Bird and wildlife photography by Samyak Jain.",
+};
+
 export const NAV: NavItems = [
   { LABEL: "about", HREF: "/" },
+  { LABEL: "work", HREF: "/work" },
   { LABEL: "blog", HREF: "/blog" },
   { LABEL: "projects", HREF: "/projects" },
   { LABEL: "publications", HREF: "/publications" },
-  { LABEL: "work", HREF: "/work" },
+  { LABEL: "photos", HREF: "/photos" },
 ];
 
 export const SOCIALS: Socials = [

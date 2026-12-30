@@ -1,16 +1,37 @@
 ---
+import Icon from "@components/Icon.astro";
+import { SOCIALS } from "@consts";
+import type { IconName } from "@types";
+
 type Props = {
   title: string;
+  // Shows that profile from SOCIALS as an icon link under the title.
+  social?: IconName;
 };
 
-const { title } = Astro.props;
+const { title, social } = Astro.props;
+const profile = SOCIALS.find((s) => s.ICON === social);
+const hasText = Astro.slots.has("default");
 ---
 
 <div class="animate space-y-3">
   <h1 class="text-2xl font-semibold tracking-tight text-black dark:text-white">
     {title}
   </h1>
-  <p class="max-w-[580px] font-serif text-[17px] leading-[1.7] text-stone-700 dark:text-white/80">
-    <slot />
-  </p>
+  {hasText && (
+    <p class="max-w-[580px] font-serif text-[17px] leading-[1.7] text-stone-700 dark:text-white/80">
+      <slot />
+    </p>
+  )}
+  {profile && (
+    <a
+      href={profile.HREF}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-1.5 text-sm text-stone-700 dark:text-white/75 underline underline-offset-2 decoration-black/20 dark:decoration-white/30 hover:text-black dark:hover:text-white transition-colors"
+    >
+      <Icon name={profile.ICON} class="size-4" />
+      {profile.NAME}
+    </a>
+  )}
 </div>

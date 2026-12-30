@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from "astro:content";
+import type { IconName } from "@types";
+import Icon from "@components/Icon.astro";
+import { cn } from "@lib/utils";
+
+type Props = {
+  project: CollectionEntry<"projects">["data"];
+  class?: string;
+};
+
+const { project, class: className } = Astro.props;
+const links = [
+  { label: "Demo", icon: "globe" as IconName, href: project.demoURL },
+  { label: "Video", icon: "play" as IconName, href: project.videoURL },
+  { label: "Paper", icon: "paper" as IconName, href: project.paperURL },
+  { label: "Code", icon: "github" as IconName, href: project.repoURL },
+].filter((link) => link.href);
+---
+
+{links.length > 0 && (
+  <div class={cn("flex flex-wrap gap-x-4 gap-y-1 text-sm", className)}>
+    {links.map((link) => (
+      <a
+        href={link.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${link.label}: ${project.title}`}
+        class="inline-flex items-center gap-1.5 underline underline-offset-2 decoration-black/20 dark:decoration-white/30 hover:text-black dark:hover:text-white transition-colors"
+      >
+        <Icon name={link.icon} class="size-4" />
+        {link.label}
+      </a>
+    ))}
+  </div>
+)}

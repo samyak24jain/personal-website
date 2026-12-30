@@ -37,6 +37,3 @@ export const PUBLICATIONS_LIST: Publication[] = [
     type: "patent",
   },
 ];
-
-export const SCHOLAR_URL =
-  "https://scholar.google.com/citations?hl=en&user=x7fpLDUAAAAJ";

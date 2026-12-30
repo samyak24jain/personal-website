@@ -1,18 +1,18 @@
 ---
 title: "The Quiz Room"
-description: "A self-hosted party quiz: the board plays on the TV, each team buzzes in from a phone, and scores update live."
+description: "Neha Boloor and I made this for quiz nights at home. The board goes up on the TV, every team buzzes in from a phone, and the host runs the show from a laptop."
 date: "Oct 26 2026"
-repoURL: "https://github.com/samyak24jain/quiz-room"
-tags: ["Node.js", "WebSockets", "Local-first"]
+repoURL: "https://github.com/neha-boloor/the-quiz-room"
+image: "/projects/quiz-room.jpg"
+fun: true
 ---
 
-A private, customizable quiz app for hosting friends at home.
+Neha Boloor and I made The Quiz Room to turn a house party into a proper quiz
+night.
 
-The host builds decks and category boards, picks a theme, and runs the game from
-a private host desk. The question board goes up on the TV, and each team joins by
-scanning a QR code and uses one phone as its buzzer and live scoreboard.
+You write your own questions, pick a theme and put the board up on the TV. Each
+team scans a QR code and one phone becomes their buzzer. The host sees who buzzed
+first, reveals the answers and hands out the points.
 
-Everything runs on the home network: authoring, themes, uploaded media, buzz
-order, scoring, undo, history and backups. There is no account, cloud service or
-subscription to set up, and once it is installed it works with the internet
-disconnected.
+It all runs on the host's laptop over your home Wi-Fi, so nobody has to install an
+app or make an account.

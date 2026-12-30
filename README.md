@@ -28,3 +28,8 @@ npm run preview  # preview the production build
 Pushing to `master` builds and deploys to GitHub Pages via
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). The custom domain
 is configured through [`public/CNAME`](public/CNAME).
+
+## License
+
+The code is under the [MIT License](LICENSE). The photographs are not: they are
+© Samyak Jain, all rights reserved, and may not be used without permission.

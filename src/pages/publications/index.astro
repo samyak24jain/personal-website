@@ -3,7 +3,7 @@ import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import PageIntro from "@components/PageIntro.astro";
 import { PUBLICATIONS } from "@consts";
-import { PUBLICATIONS_LIST, SCHOLAR_URL } from "@data/publications";
+import { PUBLICATIONS_LIST } from "@data/publications";
 
 const papers = PUBLICATIONS_LIST.filter((p) => p.type === "paper");
 const patents = PUBLICATIONS_LIST.filter((p) => p.type === "patent");
@@ -17,11 +17,7 @@ const groups = [
 <PageLayout title={PUBLICATIONS.TITLE} description={PUBLICATIONS.DESCRIPTION}>
   <Container>
     <div class="space-y-10">
-      <PageIntro title="Publications">
-        Papers and patents from my research on reasoning, multimodal models and
-        evaluation. The full, up-to-date list is on
-        <a href={SCHOLAR_URL} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 decoration-black/20 dark:decoration-white/30 hover:text-black dark:hover:text-white">Google Scholar</a>.
-      </PageIntro>
+      <PageIntro title="Publications" social="scholar" />
 
       {groups.map((group) => (
         <section aria-label={group.heading} class="animate space-y-2.5">

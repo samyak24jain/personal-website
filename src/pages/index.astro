@@ -12,8 +12,9 @@ const posts = (await getCollection("blog"))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
 
+// Side projects (fun: true) only appear on /projects.
 const projects = (await getCollection("projects"))
-  .filter(project => !project.data.draft)
+  .filter(project => !project.data.draft && !project.data.fun)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, SITE.NUM_PROJECTS_ON_HOMEPAGE);
 
@@ -26,63 +27,60 @@ const link = "underline underline-offset-2 decoration-black/20 dark:decoration-w
       <section aria-labelledby="intro" class="animate flex flex-wrap items-start gap-7">
         <img
           src="/avatar.jpg"
-          alt="Samyak Jain in front of the Golden Gate Bridge"
-          width="400"
-          height="400"
+          alt="Samyak Jain smiling in front of a rocky cove"
+          width="480"
+          height="480"
           class="size-32 sm:size-40 shrink-0 rounded-[22px] object-cover border border-black/5 dark:border-white/10"
         />
         <div class="flex-[1_1_340px] max-w-[580px] min-w-0 space-y-3.5">
           <h1 id="intro" class="text-2xl font-semibold tracking-tight text-black dark:text-white">
-            Hi, I'm Samyak.
+            Hi! I'm Samyak, a software engineer.
           </h1>
+          <p class="!mt-1.5 flex items-center gap-1.5 text-sm text-stone-500 dark:text-white/60">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" class="size-4 fill-none stroke-current stroke-[1.75]" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"></path>
+              <circle cx="12" cy="9.5" r="2.5"></circle>
+            </svg>
+            {SITE.LOCATION}
+          </p>
           <p class="font-serif text-[17px] leading-[1.7] text-stone-700 dark:text-white/80">
-            I build applied AI systems: agents, the evals that keep them honest,
-            and the products around them. I'm a Senior Software Engineer at
-            <a href="https://www.powerschool.com/" target="_blank" rel="noopener noreferrer" class={link}>PowerSchool</a>,
-            shipping agentic AI for K-12 education. Before that I spent five years on
-            on-device computer vision at
-            <a href="https://research.samsung.com/sri-b" target="_blank" rel="noopener noreferrer" class={link}>Samsung Research</a>,
-            and did a Master's in NLP at
-            <a href="https://www.ucsc.edu/" target="_blank" rel="noopener noreferrer" class={link}>UC Santa Cruz</a>.
+            I work on applied AI problems: building agents, figuring out how to
+            tell when they're actually working, and turning them into products
+            people love to use. I'm currently a Senior Software Engineer at
+            <a href="https://www.powerschool.com/" target="_blank" rel="noopener noreferrer" class={link}>PowerSchool</a>.
+            Before that, I spent five years at
+            <a href="https://research.samsung.com/sri-b" target="_blank" rel="noopener noreferrer" class={link}>Samsung Research</a>.
+            More about my background <a href="/work" class={link}>here</a>. I also
+            like <a href="/photos" class={link}>taking photos</a>.
           </p>
           <SocialLinks class="-ml-3" />
         </div>
       </section>
 
-      <section aria-labelledby="writing" class="animate space-y-4">
-        <div class="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 id="writing" class="font-semibold text-black dark:text-white">
-            Latest writing
-          </h2>
-          <div class="flex gap-4 text-sm">
-            <a href="/blog#subscribe" class={link}>Subscribe</a>
-            {posts.length > 0 && <a href="/blog" class={link}>All posts →</a>}
+      {posts.length > 0 && (
+        <section aria-labelledby="writing" class="animate space-y-4">
+          <div class="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 id="writing" class="font-semibold text-black dark:text-white">
+              Latest writing
+            </h2>
+            <a href="/blog" class={`text-sm ${link}`}>All posts →</a>
           </div>
-        </div>
-        {posts.length > 0 ? (
           <ul class="border-t border-black/10 dark:border-white/15">
-            {posts.map(post => (
-              <li class="border-b border-black/10 dark:border-white/15">
-                <a href={`/blog/${post.slug}`} class="group flex justify-between gap-4 py-3.5">
-                  <span class="font-medium text-black dark:text-white group-hover:underline underline-offset-2">
-                    {post.data.title}
-                  </span>
-                  <span class="shrink-0 text-sm text-stone-500 dark:text-white/60">
-                    {formatMonthYear(post.data.date)}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-black/20 dark:border-white/20 px-6 py-5">
-            <p class="font-serif text-stone-700 dark:text-white/80">
-              First posts are on the way: notes on agents, evals and side projects.
-            </p>
-            <a href="/blog#subscribe" class={`text-sm ${link}`}>Get notified</a>
-          </div>
-        )}
-      </section>
+              {posts.map(post => (
+                <li class="border-b border-black/10 dark:border-white/15">
+                  <a href={`/blog/${post.slug}`} class="group flex justify-between gap-4 py-3.5">
+                    <span class="font-medium text-black dark:text-white group-hover:underline underline-offset-2">
+                      {post.data.title}
+                    </span>
+                    <span class="shrink-0 text-sm text-stone-500 dark:text-white/60">
+                      {formatMonthYear(post.data.date)}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+        </section>
+      )}
 
       <section aria-labelledby="projects" class="animate space-y-4">
         <div class="flex flex-wrap items-baseline justify-between gap-3">
@@ -93,8 +91,8 @@ const link = "underline underline-offset-2 decoration-black/20 dark:decoration-w
         </div>
         <ul class="grid gap-3 sm:grid-cols-2">
           {projects.map((project, i) => (
-            <li>
-              <ProjectCard entry={project} index={i} />
+            <li class={i === 0 && projects.length % 2 === 1 ? "sm:col-span-2" : ""}>
+              <ProjectCard entry={project} index={i} featured={i === 0 && projects.length % 2 === 1} />
             </li>
           ))}
         </ul>

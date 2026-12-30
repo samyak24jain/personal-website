@@ -31,10 +31,13 @@ const projects = defineCollection({
     date: z.coerce.date(),
     draft: z.boolean().optional(),
     demoURL: z.string().optional(),
+    videoURL: z.string().optional(),
     repoURL: z.string().optional(),
+    paperURL: z.string().optional(),
+    // Side projects: listed under "Just for fun", below the main work.
+    fun: z.boolean().optional(),
     // Path under /public, e.g. "/projects/quiz-room.gif". .mp4 and .webm play as muted loops.
     image: z.string().optional(),
-    tags: z.array(z.string()).optional(),
   }),
 });
 

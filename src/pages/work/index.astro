@@ -4,7 +4,7 @@ import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import PageIntro from "@components/PageIntro.astro";
 import { yearRange } from "@lib/utils";
-import { WORK, SOCIALS } from "@consts";
+import { WORK } from "@consts";
 
 const collection = (await getCollection("work"))
   .sort((a, b) => new Date(b.data.dateStart).valueOf() - new Date(a.data.dateStart).valueOf());
@@ -31,17 +31,12 @@ const EDUCATION = [
   { school: "UC Santa Cruz", degree: "M.S. in Natural Language Processing" },
   { school: "National Institute of Technology Karnataka", degree: "B.Tech. in Information Technology" },
 ];
-
-const linkedin = SOCIALS.find((s) => s.ICON === "linkedin")?.HREF;
 ---
 
 <PageLayout title={WORK.TITLE} description={WORK.DESCRIPTION}>
   <Container>
     <div class="space-y-11">
-      <PageIntro title="Work">
-        Where I've worked and what I shipped. More detail on
-        <a href={linkedin} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 decoration-black/20 dark:decoration-white/30 hover:text-black dark:hover:text-white">LinkedIn</a>.
-      </PageIntro>
+      <PageIntro title="Work" social="linkedin" />
 
       <section aria-label="Experience" class="animate space-y-9">
         {roles.map((entry) => (

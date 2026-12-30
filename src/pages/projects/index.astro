@@ -4,30 +4,40 @@ import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import PageIntro from "@components/PageIntro.astro";
 import ProjectCard from "@components/ProjectCard.astro";
-import { PROJECTS, SOCIALS } from "@consts";
+import { PROJECTS } from "@consts";
 
-const projects = (await getCollection("projects"))
+const allProjects = (await getCollection("projects"))
   .filter(project => !project.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-
-const github = SOCIALS.find((s) => s.ICON === "github")?.HREF;
+const projects = allProjects.filter(project => !project.data.fun);
+const funProjects = allProjects.filter(project => project.data.fun);
 ---
 
 <PageLayout title={PROJECTS.TITLE} description={PROJECTS.DESCRIPTION}>
   <Container>
     <div class="space-y-10">
-      <PageIntro title="Projects">
-        {PROJECTS.DESCRIPTION} Code is on
-        <a href={github} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 decoration-black/20 dark:decoration-white/30 hover:text-black dark:hover:text-white">GitHub</a>
-        where I can share it.
-      </PageIntro>
+      <PageIntro title="Projects" social="github" />
       <ul class="animate grid gap-4 sm:grid-cols-2">
         {projects.map((project, i) => (
           <li class={i === 0 ? "sm:col-span-2" : ""}>
-            <ProjectCard entry={project} index={i} featured={i === 0} showLinks />
+            <ProjectCard entry={project} index={i} featured={i === 0} />
           </li>
         ))}
       </ul>
+      {funProjects.length > 0 && (
+        <section aria-labelledby="fun" class="animate space-y-4">
+          <h2 id="fun" class="font-semibold text-black dark:text-white">
+            Just for fun
+          </h2>
+          <ul class="grid gap-4 sm:grid-cols-2">
+            {funProjects.map((project, i) => (
+              <li>
+                <ProjectCard entry={project} index={i} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   </Container>
 </PageLayout>
