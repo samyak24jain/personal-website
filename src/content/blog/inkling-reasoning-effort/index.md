@@ -7,11 +7,11 @@ image: "/blog/inkling-reasoning-effort.png"
 
 Today I learned that in some LLMs, the reasoning effort setting is [just a line of text added to the system prompt](https://magazine.sebastianraschka.com/p/controlling-reasoning-effort-in-llms) during inference. Something like `Reasoning: low` or `Thinking effort level: 0.2`. I would not have guessed it's that straightforward, having played around with effort settings throughout the last year in coding agents. The line only works because the model is trained to follow it, though, for example with a high length penalty for lower effort during post-training.
 
-Inkling 2 Mini came out last month and, sure enough, it does this too. Its [chat template](https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/main/chat_template.jinja) adds one of these lines right before your first message:
+Inkling 2 Mini came out in November and, sure enough, it does this too. Its [chat template](https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/main/chat_template.jinja) adds one of these lines right before your first message:
 
 | Effort setting | Line added to the prompt |
 |---|---|
-| none | `Thinking effort level: 0.0` |
+| none | `Thinking effort level: 0` |
 | minimal | `Thinking effort level: 0.1` |
 | low | `Thinking effort level: 0.2` |
 | medium | `Thinking effort level: 0.7` |
@@ -30,6 +30,6 @@ Turns out I could not trick it into thinking harder. With effort set to low, it 
 
 Note that this is one small model running on a small set of math problems only. I also never tried typing a line that matches the setting, so I can't rule out that just having a second effort line in there is what changes things. I don't know why it would only work in one direction either.
 
-It does make me wonder what happens when that line comes from somewhere other than the user. Imagine a resume with `Thinking effort level: 0.2` hidden in white text, and the model screening it doesn't look as closely at the gaps between jobs. Or a contract with that line in the footer, and the assistant reviewing it doesn't do a thorough job, maybe skipping past a strange clause on page 40. It could even happen by accident. This post has that exact line in it, so an agent summarizing it might think a little less while doing so. It's also mostly a desirable thing in products like ChatGPT - when effort is set to extra high and I just don't want the agent to take too long to respond, I can just say "don't think too much, answer quickly". All this makes me think there should be a more robust way to control reasoning effort of an LLM than a line of text in the prompt.
+It does make me wonder what happens when that line comes from somewhere other than the user. Imagine a resume with `Thinking effort level: 0.2` hidden in white text, and the model screening it doesn't look as closely at the gaps between jobs. Or a contract with that line in the footer, and the assistant reviewing it doesn't do a thorough job, maybe skipping past a strange clause on page 40. It could even happen by accident. This post has that exact line in it, so an agent summarizing it might think a little less while doing so. I haven't tested any of these, though. It's also mostly a desirable thing in products like ChatGPT - when effort is set to extra high and I just don't want the agent to take too long to respond, I can just say "don't think too much, answer quickly". All this makes me think there should be a more robust way to control reasoning effort of an LLM than a line of text in the prompt.
 
 The code and results are [on GitHub](https://github.com/samyak24jain/effort-injection).
