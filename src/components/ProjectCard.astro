@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ProjectLinks from "@components/ProjectLinks.astro";
+import ProjectMedia from "@components/ProjectMedia.astro";
+import { cn } from "@lib/utils";
+
+type Props = {
+  entry: CollectionEntry<"projects">;
+  index?: number;
+  featured?: boolean;
+};
+
+const { entry, index = 0, featured = false } = Astro.props;
+const { title, description, image } = entry.data;
+const href = `/projects/${entry.slug}`;
+---
+
+<div
+  class={cn(
+    "group relative h-full flex overflow-hidden rounded-xl border border-black/10 dark:border-white/15",
+    "hover:bg-black/[0.03] dark:hover:bg-white/5 transition-colors duration-300 ease-in-out",
+    featured ? "flex-col sm:flex-row" : "flex-col",
+  )}
+>
+  <div class={cn("border-black/10 dark:border-white/15", featured ? "sm:w-3/5 shrink-0 border-b sm:border-b-0 sm:border-r" : "border-b")}>
+    <ProjectMedia title={title} image={image} index={index} class={cn(featured && "sm:h-full sm:object-contain bg-white", entry.data.fun && "aspect-video object-top")} />
+  </div>
+  <div class={cn("flex flex-1 flex-col gap-2", featured ? "p-6" : "px-5 py-4")}>
+      <h3 class={cn("font-semibold text-black dark:text-white", featured && "text-lg")}>
+        <a href={href} class="after:absolute after:inset-0 focus-visible:outline-none">
+          {title}
+        </a>
+      </h3>
+    <p class="text-sm leading-relaxed">{description}</p>
+    <ProjectLinks project={entry.data} class="relative z-10 mt-auto pt-1" />
+  </div>
+</div>

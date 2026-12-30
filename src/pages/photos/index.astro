@@ -1,0 +1,110 @@
+---
+import PageLayout from "@layouts/PageLayout.astro";
+import Container from "@components/Container.astro";
+import Icon from "@components/Icon.astro";
+import PageIntro from "@components/PageIntro.astro";
+import { PHOTOS_PAGE } from "@consts";
+import { INSTAGRAM_URL, PHOTOS } from "@data/photos";
+
+const control =
+  "absolute flex size-11 items-center justify-center rounded-full bg-black/40 text-white/80 hover:bg-white/15 hover:text-white transition-colors";
+---
+
+<PageLayout title={PHOTOS_PAGE.TITLE} description={PHOTOS_PAGE.DESCRIPTION}>
+  <Container>
+    <PageIntro title="Photos">
+      I've been trying my hand at birds and wildlife. More on
+      <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" class="inline-flex items-baseline gap-1 whitespace-nowrap underline underline-offset-2 decoration-black/20 dark:decoration-white/30 hover:text-black dark:hover:text-white"><Icon name="instagram" class="size-4 self-center" />framesbysammy</a>.
+    </PageIntro>
+    <p class="animate mt-3 text-sm text-stone-500 dark:text-white/60">
+      Shot mostly on a Sony α6400 with the Sony E 70-350mm F4.5-6.3 G OSS.
+    </p>
+  </Container>
+
+  <div class="mx-auto mt-10 max-w-[1120px] px-6">
+    <ul class="animate gap-3 sm:columns-2 lg:columns-3">
+      {PHOTOS.map((photo, i) => (
+        <li class="mb-3 break-inside-avoid">
+          <button
+            type="button"
+            data-photo={i}
+            data-src={`/photos/${photo.file}.jpg`}
+            data-title={photo.title}
+            class="group relative block w-full cursor-zoom-in overflow-hidden rounded-xl bg-black/5 dark:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+          >
+            <img
+              src={`/photos/${photo.file}-small.jpg`}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              loading={i < 3 ? "eager" : "lazy"}
+              class="block h-auto w-full"
+            />
+            <span class="absolute inset-x-0 top-0 bg-gradient-to-b from-black/60 to-transparent px-4 pb-8 pt-3 text-left text-sm font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+              {photo.title}
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <dialog
+    id="lightbox"
+    aria-label="Photo viewer"
+    class="m-0 h-dvh max-h-none w-screen max-w-none flex-col items-center justify-center gap-3 bg-black/95 p-4 backdrop:bg-black/80 open:flex sm:p-10"
+  >
+    <img data-image alt="" class="min-h-0 max-w-full rounded object-contain" />
+    <p data-caption aria-live="polite" class="shrink-0 text-sm text-white/80"></p>
+    <button type="button" data-close aria-label="Close" class={`${control} right-3 top-3`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="size-5 fill-none stroke-current stroke-2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+    <button type="button" data-prev aria-label="Previous photo" class={`${control} left-3 top-1/2 -translate-y-1/2`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="size-5 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+    </button>
+    <button type="button" data-next aria-label="Next photo" class={`${control} right-3 top-1/2 -translate-y-1/2`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="size-5 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg>
+    </button>
+  </dialog>
+</PageLayout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const dialog = document.querySelector<HTMLDialogElement>("#lightbox");
+    if (!dialog) return;
+    const thumbs = [...document.querySelectorAll<HTMLButtonElement>("[data-photo]")];
+    const image = dialog.querySelector<HTMLImageElement>("[data-image]")!;
+    const caption = dialog.querySelector<HTMLElement>("[data-caption]")!;
+    let current = 0;
+
+    const show = (i: number) => {
+      current = (i + thumbs.length) % thumbs.length;
+      const thumb = thumbs[current];
+      image.src = thumb.dataset.src!;
+      image.alt = thumb.querySelector("img")!.alt;
+      caption.textContent = thumb.dataset.title!;
+    };
+
+    thumbs.forEach((thumb, i) =>
+      thumb.addEventListener("click", () => {
+        show(i);
+        dialog.showModal();
+        document.documentElement.style.overflow = "hidden";
+      }),
+    );
+    dialog.querySelector("[data-prev]")!.addEventListener("click", () => show(current - 1));
+    dialog.querySelector("[data-next]")!.addEventListener("click", () => show(current + 1));
+    dialog.querySelector("[data-close]")!.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") show(current - 1);
+      if (e.key === "ArrowRight") show(current + 1);
+    });
+    dialog.addEventListener("close", () => {
+      document.documentElement.style.overflow = "";
+      thumbs[current].focus();
+    });
+  });
+</script>

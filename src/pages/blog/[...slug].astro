@@ -3,8 +3,8 @@ import { type CollectionEntry, getCollection } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import FormattedDate from "@components/FormattedDate.astro";
-import { readingTime } from "@lib/utils";
 import BackToPrev from "@components/BackToPrev.astro";
+import { readingTime } from "@lib/utils";
 
 export async function getStaticPaths() {
   const posts = (await getCollection("blog"))
@@ -23,27 +23,25 @@ const { Content } = await post.render();
 
 <PageLayout title={post.data.title} description={post.data.description}>
   <Container>
-    <div class="animate">
-      <BackToPrev href="/blog">
-        Back to blog
-      </BackToPrev>
-    </div>
-    <div class="space-y-1 my-10">
-      <div class="animate flex items-center gap-1.5">
-        <div class="font-base text-sm">
-          <FormattedDate date={post.data.date} />
+    <div class="max-w-[660px] space-y-12">
+      <div class="space-y-6">
+        <div class="animate">
+          <BackToPrev href="/blog">All posts</BackToPrev>
         </div>
-        &bull;
-        <div class="font-base text-sm">
-          {readingTime(post.body)}
+        <div class="animate space-y-2.5">
+          <h1 class="text-3xl font-semibold leading-tight tracking-tight text-black dark:text-white">
+            {post.data.title}
+          </h1>
+          <div class="flex items-center gap-1.5 text-sm text-stone-500 dark:text-white/60">
+            <FormattedDate date={post.data.date} />
+            <span aria-hidden="true">·</span>
+            <span>{readingTime(post.body)}</span>
+          </div>
         </div>
-      </div>
-      <div class="animate text-2xl font-semibold text-black dark:text-white">
-        {post.data.title}
+        <article class="animate prose-p:text-[18px] prose-p:leading-[1.75]">
+          <Content />
+        </article>
       </div>
     </div>
-    <article class="animate">
-      <Content />
-    </article>
   </Container>
 </PageLayout>

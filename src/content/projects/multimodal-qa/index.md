@@ -1,12 +1,14 @@
 ---
 title: "Closed-Domain Multimodal QA"
-description: "Fine-tuned vision-language models with LoRA to answer questions over technical graphs and tables, +12.4% on multi-hop QA."
+description: "In technical documents, the answer is often in a chart or a table. With Bosch Research, I fine-tuned vision-language models to read them, improving results on multi-step questions by 12.4%."
 date: "Jun 01 2024"
+image: "/projects/multimodal-qa.png"
 ---
 
-A multimodal question-answering system built in collaboration with Bosch Research,
-focused on technical documents containing graphs, charts, and tables.
+In technical documents, the answer you need is often in a chart or a table, not
+in the text. I worked with Bosch Research on a system that can read those and
+answer questions about them.
 
-I fine-tuned vision-language models — Phi-3-vision, Idefics2, and LLaVA-NeXT —
-using LoRA for parameter-efficient training. The resulting system improved
-multi-hop QA performance on technical graphs and tables by 12.4%.
+I fine-tuned three vision-language models (Phi-3-vision, Idefics2 and LLaVA-NeXT)
+with LoRA, which trains only a small part of each model. The final system improved
+results on multi-step questions about technical graphs and tables by 12.4%.
