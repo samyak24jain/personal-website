@@ -5,9 +5,9 @@ date: "Dec 30 2026"
 image: "/blog/inkling-reasoning-effort.png"
 ---
 
-Today I learned that in some LLMs, the reasoning effort setting is [just a line of text added to the system prompt](https://magazine.sebastianraschka.com/p/controlling-reasoning-effort-in-llms) during inference. Something like `Reasoning: low` or `Thinking effort level: 0.2`. I would not have guessed it's that straightforward, having played around with effort settings throughout the last year in coding agents. The line only works because the model is trained to follow it, though, for example with a high length penalty for lower effort during post-training.
+Today I learned that in some LLMs, the reasoning effort setting is [just a line of text added to the system prompt](https://magazine.sebastianraschka.com/p/controlling-reasoning-effort-in-llms) during inference. Something like `Reasoning: low` or `Thinking effort level: 0.2`. I would not have guessed it's that straightforward, having played around with effort settings throughout the last year in coding agents. This works because the model learns what the line means during training. For example, when the line asks for low effort, the model is penalized more for long responses, so it learns to think less.
 
-Inkling 2 Mini came out in November and, sure enough, it does this too. Its [chat template](https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/main/chat_template.jinja) adds one of these lines right before your first message:
+Thinking Machines Lab [released Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/) on November 20, 2026 and, sure enough, it does this too. Its [chat template](https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/main/chat_template.jinja) adds one of these lines right before your first message:
 
 | Effort setting | Line added to the prompt |
 |---|---|
