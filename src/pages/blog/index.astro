@@ -3,8 +3,8 @@ import { getCollection } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import PageIntro from "@components/PageIntro.astro";
+import PostList from "@components/PostList.astro";
 import Subscribe from "@components/Subscribe.astro";
-import { formatMonthYear } from "@lib/utils";
 import { BLOG } from "@consts";
 
 const posts = (await getCollection("blog"))
@@ -25,23 +25,7 @@ const posts = (await getCollection("blog"))
 
       <section aria-label="Posts" class="animate">
         {posts.length > 0 ? (
-          <ul class="border-t border-black/10 dark:border-white/15">
-            {posts.map(post => (
-              <li class="border-b border-black/10 dark:border-white/15">
-                <a href={`/blog/${post.slug}`} class="group flex flex-col sm:flex-row gap-x-6 gap-y-1 py-4">
-                  <span class="sm:w-20 shrink-0 pt-0.5 text-sm text-stone-500 dark:text-white/60">
-                    {formatMonthYear(post.data.date)}
-                  </span>
-                  <span class="flex flex-col gap-0.5">
-                    <span class="font-medium text-black dark:text-white group-hover:underline underline-offset-2">
-                      {post.data.title}
-                    </span>
-                    <span class="text-sm">{post.data.description}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <PostList posts={posts} />
         ) : (
           <p class="text-sm">No posts yet. The first ones are on the way.</p>
         )}

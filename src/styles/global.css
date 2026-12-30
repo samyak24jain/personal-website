@@ -55,6 +55,29 @@ article {
   }
 }
 
+/* Inline code: a light chip instead of the typography plugin's literal backticks. */
+article :not(pre) > code {
+  @apply rounded bg-black/5 dark:bg-white/10 px-1.5 py-0.5 text-[0.85em] font-normal;
+}
+
+article :not(pre) > code::before,
+article :not(pre) > code::after {
+  content: none !important;
+}
+
+/* An italic line right after an image is its caption. */
+article p:has(> img) {
+  @apply mb-3;
+}
+
+article p:has(> img) + p:has(> em:only-child) {
+  @apply mt-0 font-sans text-sm leading-relaxed text-stone-500 dark:text-white/60;
+}
+
+article p > img {
+  @apply rounded-lg border border-black/10 dark:border-white/15;
+}
+
 .animate {
   @apply opacity-0 translate-y-3;
   @apply transition-all duration-700 ease-out;

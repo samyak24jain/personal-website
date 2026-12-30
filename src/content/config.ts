@@ -6,7 +6,10 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
-    draft: z.boolean().optional()
+    draft: z.boolean().optional(),
+    // Cover: shown in post lists, at the top of the post and in link previews.
+    // Path under /public, 1200x630.
+    image: z.string().optional(),
   }),
 });
 
