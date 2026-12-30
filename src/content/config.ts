@@ -29,14 +29,15 @@ const projects = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
+    // Position in the projects list, lowest first.
+    order: z.number(),
     draft: z.boolean().optional(),
     demoURL: z.string().optional(),
     videoURL: z.string().optional(),
     repoURL: z.string().optional(),
     paperURL: z.string().optional(),
-    // Side projects: listed under "Just for fun", below the main work.
-    fun: z.boolean().optional(),
-    // Path under /public, e.g. "/projects/quiz-room.gif". .mp4 and .webm play as muted loops.
+    // Path under /public, 16:9 works best. For a moving picture use an animated .webp or .gif:
+    // <video> fails to load after a page change with Astro's ClientRouter.
     image: z.string().optional(),
   }),
 });

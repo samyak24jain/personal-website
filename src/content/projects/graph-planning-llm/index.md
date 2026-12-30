@@ -1,7 +1,8 @@
 ---
 title: "Graph-based Planning System for LLMs"
-description: "Language models often lose the thread on questions that take several steps. I trained a graph neural network that finds a plan for the model to follow before it answers."
+description: "With Meta AI, I trained a graph neural network that gives a language model a plan to follow on questions that take several steps."
 date: "Sep 01 2024"
+order: 1
 image: "/projects/graph-planning-llm.png"
 paperURL: "https://lrec.elra.info/lrec2026-main-414"
 ---

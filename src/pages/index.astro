@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import Container from "@components/Container.astro";
 import PageLayout from "@layouts/PageLayout.astro";
-import ProjectCard from "@components/ProjectCard.astro";
+import ProjectTable from "@components/ProjectTable.astro";
 import SocialLinks from "@components/SocialLinks.astro";
 import { formatMonthYear } from "@lib/utils";
 import { SITE, HOME } from "@consts";
@@ -12,10 +12,9 @@ const posts = (await getCollection("blog"))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
 
-// Side projects (fun: true) only appear on /projects.
 const projects = (await getCollection("projects"))
-  .filter(project => !project.data.draft && !project.data.fun)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .filter(project => !project.data.draft)
+  .sort((a, b) => a.data.order - b.data.order)
   .slice(0, SITE.NUM_PROJECTS_ON_HOMEPAGE);
 
 const link = "underline underline-offset-2 decoration-black/20 dark:decoration-white/30 hover:text-black dark:hover:text-white hover:decoration-black/50 transition-colors";
@@ -43,16 +42,25 @@ const link = "underline underline-offset-2 decoration-black/20 dark:decoration-w
             </svg>
             {SITE.LOCATION}
           </p>
-          <p class="font-serif text-[17px] leading-[1.7] text-stone-700 dark:text-white/80">
-            I work on applied AI problems: building agents, figuring out how to
-            tell when they're actually working, and turning them into products
-            people love to use. I'm currently a Senior Software Engineer at
-            <a href="https://www.powerschool.com/" target="_blank" rel="noopener noreferrer" class={link}>PowerSchool</a>.
-            Before that, I spent five years at
-            <a href="https://research.samsung.com/sri-b" target="_blank" rel="noopener noreferrer" class={link}>Samsung Research</a>.
-            More about my background <a href="/work" class={link}>here</a>. I also
-            like <a href="/photos" class={link}>taking photos</a>.
-          </p>
+          <div class="space-y-3 font-serif text-[15px] leading-[1.7] text-stone-700 dark:text-white/80">
+            <p>
+              I focus on applied AI and enjoy building products that users love.
+              At <a href="https://www.powerschool.com/" target="_blank" rel="noopener noreferrer" class={link}>PowerSchool</a>,
+              I build agents and evals for
+              <a href="https://www.powerschool.com/customer-story/powerbuddy-ai-helps-bartlett-unlock-data-insights-in-seconds/" target="_blank" rel="noopener noreferrer" class={link}>PowerBuddy for Data Analysis</a>,
+              which helps educators get insights from their data using natural
+              language. Before that, I spent five years at
+              <a href="https://research.samsung.com/sri-b" target="_blank" rel="noopener noreferrer" class={link}>Samsung Research</a>,
+              working on on-device computer vision and machine learning problems
+              like real-time low-light video enhancement for Galaxy phones.
+            </p>
+            <p>
+              I have a Master's in NLP from
+              <a href="https://www.ucsc.edu/" target="_blank" rel="noopener noreferrer" class={link}>UC Santa Cruz</a>
+              and a Bachelor's in Information Technology from
+              <a href="https://www.nitk.ac.in" target="_blank" rel="noopener noreferrer" class={link}>National Institute of Technology Karnataka</a>.
+            </p>
+          </div>
           <SocialLinks class="-ml-3" />
         </div>
       </section>
@@ -89,13 +97,7 @@ const link = "underline underline-offset-2 decoration-black/20 dark:decoration-w
           </h2>
           <a href="/projects" class={`text-sm ${link}`}>All projects →</a>
         </div>
-        <ul class="grid gap-3 sm:grid-cols-2">
-          {projects.map((project, i) => (
-            <li class={i === 0 && projects.length % 2 === 1 ? "sm:col-span-2" : ""}>
-              <ProjectCard entry={project} index={i} featured={i === 0 && projects.length % 2 === 1} />
-            </li>
-          ))}
-        </ul>
+        <ProjectTable projects={projects} />
       </section>
     </div>
   </Container>

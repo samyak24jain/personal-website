@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="640" height="360" fill="#e2dfe8"/>
+  <g fill="#fff" stroke="#cfcad8" stroke-width="2"><rect x="76" y="44" width="176" height="232" rx="12"/><rect x="56" y="64" width="176" height="232" rx="12"/><rect x="36" y="84" width="176" height="232" rx="12"/></g>
+  <g fill="#d6d3d1"><rect x="56" y="108" width="136" height="12" rx="6"/><rect x="56" y="130" width="112" height="12" rx="6"/><rect x="56" y="216" width="136" height="12" rx="6"/><rect x="56" y="238" width="96" height="12" rx="6"/><rect x="56" y="260" width="136" height="12" rx="6"/><rect x="56" y="282" width="80" height="12" rx="6"/></g>
+  <rect x="48" y="152" width="152" height="54" rx="9" fill="#f7d774"/><g fill="#9a7b16"><rect x="60" y="164" width="124" height="11" rx="5"/><rect x="60" y="184" width="92" height="11" rx="5"/></g>
+  <path d="M272 180H330M317 166 331 180 317 194" fill="none" stroke="#6d6680" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="352" y="72" width="252" height="62" rx="16" fill="#fff"/><text x="374" y="111" font-size="24" font-weight="500" fill="#292524">Your question?</text>
+  <path d="M368 154H588A16 16 0 0 1 604 170V272A16 16 0 0 1 588 288H368A16 16 0 0 1 352 272V170A16 16 0 0 1 368 154Z" fill="#292524"/>
+  <text x="374" y="192" font-size="24" font-weight="600" fill="#fff">Answer</text>
+  <g fill="#78716c"><rect x="374" y="210" width="204" height="12" rx="6"/><rect x="374" y="232" width="164" height="12" rx="6"/></g><rect x="374" y="254" width="104" height="12" rx="6" fill="#f7d774"/>
+</svg>

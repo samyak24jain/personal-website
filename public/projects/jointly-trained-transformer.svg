@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="640" height="360" fill="#dfe6e0"/>
+  <g fill="none" stroke="#6b7f71" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M198 180H232M222 170 232 180 222 190"/>
+    <path d="M396 150C416 150 412 104 432 104M422 94 433 104 422 114"/>
+    <path d="M396 210C416 210 412 256 432 256M422 246 433 256 422 266"/>
+  </g>
+  <g font-size="22" font-weight="500" fill="#292524">
+    <g fill="#fff"><rect x="28" y="62" width="160" height="44" rx="10"/><rect x="28" y="116" width="160" height="44" rx="10"/><rect x="28" y="254" width="160" height="44" rx="10"/></g>
+    <rect x="28" y="170" width="160" height="74" rx="10" fill="#f6d9bd"/>
+    <text x="46" y="91">who directed</text><text x="46" y="145">the music in</text><text x="46" y="200">gone with</text><text x="46" y="228">the wind</text><text x="46" y="283">?</text>
+  </g>
+  <g><rect x="246" y="70" width="140" height="220" rx="16" fill="#292524"/>
+    <g fill="#57534e"><rect x="264" y="92" width="104" height="18" rx="6"/><rect x="264" y="120" width="104" height="18" rx="6"/><rect x="264" y="222" width="104" height="18" rx="6"/><rect x="264" y="250" width="104" height="18" rx="6"/></g>
+    <text x="316" y="187" text-anchor="middle" fill="#fff" font-size="20" font-weight="600">Transformer</text></g>
+  <rect x="444" y="62" width="168" height="84" rx="14" fill="#f6d9bd"/><text x="462" y="96" font-size="17" fill="#78593a">Key words</text><text x="462" y="126" font-size="24" font-weight="700" fill="#292524">movie</text>
+  <rect x="444" y="214" width="168" height="84" rx="14" fill="#fff"/><text x="462" y="248" font-size="17" fill="#78716c">Being asked</text><text x="462" y="278" font-size="24" font-weight="700" fill="#292524">music by</text>
+</svg>
