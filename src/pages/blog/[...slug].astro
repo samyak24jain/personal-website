@@ -4,6 +4,7 @@ import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import FormattedDate from "@components/FormattedDate.astro";
 import BackToPrev from "@components/BackToPrev.astro";
+import ProjectMedia from "@components/ProjectMedia.astro";
 import { readingTime } from "@lib/utils";
 
 export async function getStaticPaths() {
@@ -21,7 +22,7 @@ const post = Astro.props;
 const { Content } = await post.render();
 ---
 
-<PageLayout title={post.data.title} description={post.data.description}>
+<PageLayout title={post.data.title} description={post.data.description} image={post.data.image} type="article">
   <Container>
     <div class="max-w-[660px] space-y-12">
       <div class="space-y-6">
@@ -38,6 +39,11 @@ const { Content } = await post.render();
             <span>{readingTime(post.body)}</span>
           </div>
         </div>
+        {post.data.image && (
+          <div class="animate overflow-hidden rounded-xl border border-black/10 dark:border-white/15">
+            <ProjectMedia title={post.data.title} image={post.data.image} />
+          </div>
+        )}
         <article class="animate prose-p:text-[18px] prose-p:leading-[1.75]">
           <Content />
         </article>

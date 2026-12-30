@@ -1,0 +1,39 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ProjectMedia from "@components/ProjectMedia.astro";
+import { cn, formatMonthYear } from "@lib/utils";
+
+type Props = {
+  posts: CollectionEntry<"blog">[];
+  class?: string;
+};
+
+const { posts, class: className } = Astro.props;
+---
+
+<ul class={cn("overflow-hidden rounded-xl border border-black/10 dark:border-white/15 divide-y divide-black/10 dark:divide-white/15", className)}>
+  {posts.map((post) => (
+    <li class="relative flex items-start sm:items-center gap-4 p-3 hover:bg-black/[0.03] dark:hover:bg-white/5 transition-colors duration-300 ease-in-out">
+      {post.data.image && (
+        <ProjectMedia
+          title={post.data.title}
+          image={post.data.image}
+          class="w-24 sm:w-40 shrink-0 rounded-md border border-black/10 dark:border-white/15"
+        />
+      )}
+      <div class="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-2">
+        <div class="min-w-0 flex-1 space-y-1">
+          <h3 class="font-semibold leading-snug text-black dark:text-white">
+            <a href={`/blog/${post.slug}`} class="after:absolute after:inset-0">
+              {post.data.title}
+            </a>
+          </h3>
+          <p class="text-sm leading-relaxed">{post.data.description}</p>
+        </div>
+        <span class="shrink-0 whitespace-nowrap text-sm text-stone-500 dark:text-white/60">
+          {formatMonthYear(post.data.date)}
+        </span>
+      </div>
+    </li>
+  ))}
+</ul>

@@ -2,9 +2,9 @@
 import { getCollection } from "astro:content";
 import Container from "@components/Container.astro";
 import PageLayout from "@layouts/PageLayout.astro";
+import PostList from "@components/PostList.astro";
 import ProjectTable from "@components/ProjectTable.astro";
 import SocialLinks from "@components/SocialLinks.astro";
-import { formatMonthYear } from "@lib/utils";
 import { SITE, HOME } from "@consts";
 
 const posts = (await getCollection("blog"))
@@ -73,20 +73,7 @@ const link = "underline underline-offset-2 decoration-black/20 dark:decoration-w
             </h2>
             <a href="/blog" class={`text-sm ${link}`}>All posts →</a>
           </div>
-          <ul class="border-t border-black/10 dark:border-white/15">
-              {posts.map(post => (
-                <li class="border-b border-black/10 dark:border-white/15">
-                  <a href={`/blog/${post.slug}`} class="group flex justify-between gap-4 py-3.5">
-                    <span class="font-medium text-black dark:text-white group-hover:underline underline-offset-2">
-                      {post.data.title}
-                    </span>
-                    <span class="shrink-0 text-sm text-stone-500 dark:text-white/60">
-                      {formatMonthYear(post.data.date)}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <PostList posts={posts} />
         </section>
       )}
 
