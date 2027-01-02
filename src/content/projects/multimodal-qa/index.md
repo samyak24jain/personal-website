@@ -2,7 +2,7 @@
 title: "Closed-Domain Multimodal QA"
 description: "With Bosch Research, I trained vision-language models to answer hard questions about charts and tables by splitting them into smaller ones."
 date: "Jun 01 2024"
-order: 2
+order: 9
 image: "/projects/multimodal-qa.svg"
 ---
 
