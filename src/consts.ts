@@ -16,7 +16,7 @@ export const HOME: Metadata = {
 };
 
 export const BLOG: Metadata = {
-  TITLE: "Blog",
+  TITLE: "Writing",
   DESCRIPTION: "Notes on AI agents, evaluating models, and the things I build on weekends.",
 };
 
@@ -43,7 +43,7 @@ export const PHOTOS_PAGE: Metadata = {
 export const NAV: NavItems = [
   { LABEL: "about", HREF: "/" },
   { LABEL: "work", HREF: "/work" },
-  { LABEL: "blog", HREF: "/blog" },
+  { LABEL: "writing", HREF: "/blog" },
   { LABEL: "projects", HREF: "/projects" },
   { LABEL: "publications", HREF: "/publications" },
   { LABEL: "photos", HREF: "/photos" },
