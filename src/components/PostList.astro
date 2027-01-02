@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import ProjectMedia from "@components/ProjectMedia.astro";
-import { cn, formatMonthYear } from "@lib/utils";
+import FormattedDate from "@components/FormattedDate.astro";
+import { cn } from "@lib/utils";
 
 type Props = {
   posts: CollectionEntry<"blog">[];
@@ -9,29 +9,33 @@ type Props = {
 };
 
 const { posts, class: className } = Astro.props;
+
+// Each post can have an icon.svg next to its index.md. Inlining it lets
+// stroke="currentColor" pick up the text color in light and dark mode.
+const icons = import.meta.glob<string>("/src/content/blog/*/icon.svg", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
 ---
 
-<ul class={cn("overflow-hidden rounded-xl border border-black/10 dark:border-white/15 divide-y divide-black/10 dark:divide-white/15", className)}>
+<ul class={cn("space-y-4", className)}>
   {posts.map((post) => (
-    <li class="relative flex items-start sm:items-center gap-4 p-3 hover:bg-black/[0.03] dark:hover:bg-white/5 transition-colors duration-300 ease-in-out">
-      {post.data.image && (
-        <ProjectMedia
-          title={post.data.title}
-          image={post.data.image}
-          class="w-24 sm:w-40 shrink-0 rounded-md border border-black/10 dark:border-white/15"
-        />
-      )}
-      <div class="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-2">
-        <div class="min-w-0 flex-1 space-y-1">
-          <h3 class="font-semibold leading-snug text-black dark:text-white">
-            <a href={`/blog/${post.slug}`} class="after:absolute after:inset-0">
-              {post.data.title}
-            </a>
-          </h3>
-          <p class="text-sm leading-relaxed">{post.data.description}</p>
-        </div>
-        <span class="shrink-0 whitespace-nowrap text-sm text-stone-500 dark:text-white/60">
-          {formatMonthYear(post.data.date)}
+    <li class="group relative flex items-start gap-3">
+      <span
+        aria-hidden="true"
+        class="size-6 shrink-0 text-stone-700 dark:text-white/80 group-hover:text-black dark:group-hover:text-white transition-colors"
+        set:html={icons[`/src/content/blog/${post.slug}/icon.svg`]}
+      />
+      <div class="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-x-6">
+        <a
+          href={`/blog/${post.slug}`}
+          class="leading-6 text-black dark:text-white underline underline-offset-4 decoration-black/25 dark:decoration-white/35 group-hover:decoration-black dark:group-hover:decoration-white transition-colors after:absolute after:inset-0"
+        >
+          {post.data.title}
+        </a>
+        <span class="shrink-0 whitespace-nowrap text-sm leading-6 tabular-nums text-stone-500 dark:text-white/60">
+          <FormattedDate date={post.data.date} />
         </span>
       </div>
     </li>

@@ -11,6 +11,7 @@ type Props = {
 
 const { title, social } = Astro.props;
 const profile = SOCIALS.find((s) => s.ICON === social);
+const external = profile?.HREF.startsWith("http");
 const hasText = Astro.slots.has("default");
 ---
 
@@ -26,8 +27,8 @@ const hasText = Astro.slots.has("default");
   {profile && (
     <a
       href={profile.HREF}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
       class="inline-flex items-center gap-1.5 text-sm text-stone-700 dark:text-white/75 underline underline-offset-2 decoration-black/20 dark:decoration-white/30 hover:text-black dark:hover:text-white transition-colors"
     >
       <Icon name={profile.ICON} class="size-4" />

@@ -12,7 +12,7 @@ export const PUBLICATIONS_LIST: Publication[] = [
     title: "Reasoning Graph-Structured Question Answering: Datasets and Insights from LLM Benchmarking",
     venue: "Language Resources and Evaluation Conference (LREC)",
     year: "2026",
-    link: "https://lrec.elra.info/lrec2026-main-414",
+    link: "https://aclanthology.org/2026.lrec-1.414/",
     type: "paper",
   },
   {

@@ -8,8 +8,6 @@ export const SITE: Site = {
   NUM_PROJECTS_ON_HOMEPAGE: 5,
   // GoatCounter site code (the "xyz" in xyz.goatcounter.com). Leave empty to disable analytics.
   GOATCOUNTER_CODE: "",
-  // Buttondown username for the email subscribe form. Leave empty to show RSS only.
-  BUTTONDOWN_USERNAME: "",
 };
 
 export const HOME: Metadata = {
@@ -61,6 +59,11 @@ export const SOCIALS: Socials = [
     NAME: "LinkedIn",
     HREF: "https://www.linkedin.com/in/samyak24jain",
     ICON: "linkedin",
+  },
+  {
+    NAME: "X",
+    HREF: "https://x.com/sammybuoyy",
+    ICON: "x",
   },
   {
     NAME: "Google Scholar",

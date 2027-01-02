@@ -4,7 +4,7 @@ description: "With Meta AI, I trained a graph neural network that gives a langua
 date: "Sep 01 2024"
 order: 1
 image: "/projects/graph-planning-llm.png"
-paperURL: "https://lrec.elra.info/lrec2026-main-414"
+paperURL: "https://aclanthology.org/2026.lrec-1.414/"
 ---
 
 Language models often lose the thread on questions that take several steps to
@@ -17,5 +17,5 @@ it reasons. This worked better on complex questions than letting it reason
 freely.
 
 Related work on reasoning graphs was published at LREC 2026 as
-[Reasoning Graph-Structured Question Answering](https://lrec.elra.info/lrec2026-main-414).
+[Reasoning Graph-Structured Question Answering](https://aclanthology.org/2026.lrec-1.414/).
 The image above is adapted from Figure 1 of that paper.

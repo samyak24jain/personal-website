@@ -7,7 +7,8 @@ const blog = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     draft: z.boolean().optional(),
-    // Cover: shown in post lists, at the top of the post and in link previews.
+    // Cover: shown at the top of the post and in link previews. Post lists show the
+    // post's icon.svg instead, a 24x24 line icon next to its index.md.
     // Path under /public, 1200x630.
     image: z.string().optional(),
   }),
