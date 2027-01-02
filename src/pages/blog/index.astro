@@ -14,7 +14,7 @@ const posts = (await getCollection("blog"))
 <PageLayout title={BLOG.TITLE} description={BLOG.DESCRIPTION}>
   <Container>
     <div class="space-y-10">
-      <PageIntro title="Blog" social="rss" />
+      <PageIntro title={BLOG.TITLE} social="rss" />
 
       <section aria-label="Posts" class="animate">
         {posts.length > 0 ? (

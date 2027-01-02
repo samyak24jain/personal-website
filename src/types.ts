@@ -12,7 +12,7 @@ export type Metadata = {
   DESCRIPTION: string;
 };
 
-export type IconName = "github" | "linkedin" | "x" | "scholar" | "email" | "rss" | "instagram" | "globe" | "play" | "paper";
+export type IconName = "github" | "linkedin" | "x" | "scholar" | "rss" | "instagram" | "globe" | "play" | "paper";
 
 export type Socials = {
   NAME: string;
