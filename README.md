@@ -19,7 +19,7 @@ npm run preview  # preview the production build
 
 - `src/content/work/` — work experience (Markdown, one file per role)
 - `src/content/projects/` — projects
-- `src/content/blog/` — blog posts
+- `src/content/blog/` — blog posts, one folder each with `index.md` and an `icon.svg` for the post list
 - `src/data/publications.ts` — publications list
 - `src/consts.ts` — site config (name, socials, section metadata)
 

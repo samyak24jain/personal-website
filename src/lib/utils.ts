@@ -39,13 +39,6 @@ export function dateRange(startDate: Date, endDate?: Date | string): string {
   return `${start} - ${end}`;
 }
 
-export function formatMonthYear(date: Date) {
-  return Intl.DateTimeFormat("en-US", {
-    month: "short",
-    year: "numeric",
-  }).format(date);
-}
-
 export function yearRange(startDate: Date, endDate?: Date | string): string {
   const start = startDate.getFullYear().toString();
   if (!endDate) return start;

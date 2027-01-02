@@ -4,7 +4,6 @@ import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import PageIntro from "@components/PageIntro.astro";
 import PostList from "@components/PostList.astro";
-import Subscribe from "@components/Subscribe.astro";
 import { BLOG } from "@consts";
 
 const posts = (await getCollection("blog"))
@@ -15,13 +14,7 @@ const posts = (await getCollection("blog"))
 <PageLayout title={BLOG.TITLE} description={BLOG.DESCRIPTION}>
   <Container>
     <div class="space-y-10">
-      <PageIntro title="Blog">{BLOG.DESCRIPTION}</PageIntro>
-
-      {posts.length > 0 && (
-        <div class="animate">
-          <Subscribe />
-        </div>
-      )}
+      <PageIntro title="Blog" social="rss" />
 
       <section aria-label="Posts" class="animate">
         {posts.length > 0 ? (

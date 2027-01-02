@@ -5,7 +5,6 @@ export type Site = {
   LOCATION: string;
   NUM_PROJECTS_ON_HOMEPAGE: number;
   GOATCOUNTER_CODE: string;
-  BUTTONDOWN_USERNAME: string;
 };
 
 export type Metadata = {
@@ -13,7 +12,7 @@ export type Metadata = {
   DESCRIPTION: string;
 };
 
-export type IconName = "github" | "linkedin" | "scholar" | "email" | "rss" | "instagram" | "globe" | "play" | "paper";
+export type IconName = "github" | "linkedin" | "x" | "scholar" | "email" | "rss" | "instagram" | "globe" | "play" | "paper";
 
 export type Socials = {
   NAME: string;
