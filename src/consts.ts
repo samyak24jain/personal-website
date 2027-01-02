@@ -5,7 +5,7 @@ export const SITE: Site = {
   LOCATION: "San Francisco Bay Area",
   EMAIL: "samyak24jain@gmail.com",
   NUM_POSTS_ON_HOMEPAGE: 4,
-  NUM_PROJECTS_ON_HOMEPAGE: 4,
+  NUM_PROJECTS_ON_HOMEPAGE: 5,
   // GoatCounter site code (the "xyz" in xyz.goatcounter.com). Leave empty to disable analytics.
   GOATCOUNTER_CODE: "",
   // Buttondown username for the email subscribe form. Leave empty to show RSS only.

@@ -37,6 +37,7 @@ const projects = defineCollection({
     draft: z.boolean().optional(),
     demoURL: z.string().optional(),
     videoURL: z.string().optional(),
+    // A project with a repo links straight to it. One without gets a page, written below the frontmatter.
     repoURL: z.string().optional(),
     paperURL: z.string().optional(),
     // Path under /public, 16:9 works best. For a moving picture use an animated .webp or .gif:

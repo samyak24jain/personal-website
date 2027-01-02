@@ -6,13 +6,3 @@ order: 7
 repoURL: "https://github.com/neha-boloor/the-quiz-room"
 image: "/projects/quiz-room.jpg"
 ---
-
-Neha Boloor and I made The Quiz Room to turn a house party into a proper quiz
-night.
-
-You write your own questions, pick a theme and put the board up on the TV. Each
-team scans a QR code and one phone becomes their buzzer. The host sees who buzzed
-first, reveals the answers and hands out the points.
-
-It all runs on the host's laptop over your home Wi-Fi, so nobody has to install an
-app or make an account.
