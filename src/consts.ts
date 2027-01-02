@@ -3,7 +3,8 @@ import type { Site, Metadata, Socials, NavItems } from "@types";
 export const SITE: Site = {
   NAME: "Samyak Jain",
   LOCATION: "San Francisco Bay Area",
-  EMAIL: "samyak24jain@gmail.com",
+  // Written out and never linked, so simple scrapers do not pick it up.
+  EMAIL: "samyak24jain [at] gmail [dot] com",
   NUM_POSTS_ON_HOMEPAGE: 4,
   NUM_PROJECTS_ON_HOMEPAGE: 5,
   // GoatCounter site code (the "xyz" in xyz.goatcounter.com). Leave empty to disable analytics.
@@ -69,11 +70,6 @@ export const SOCIALS: Socials = [
     NAME: "Google Scholar",
     HREF: "https://scholar.google.com/citations?hl=en&user=x7fpLDUAAAAJ",
     ICON: "scholar",
-  },
-  {
-    NAME: "Email",
-    HREF: `mailto:${SITE.EMAIL}`,
-    ICON: "email",
   },
   {
     NAME: "RSS feed",
